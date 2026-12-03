@@ -451,6 +451,7 @@ function resetGrid() {
   reset = true;
 }
 
+
 /* - - - F U N C T I O N : E X P O R T - - - */
 function exportJPG() {
 
@@ -466,11 +467,17 @@ function exportJPG() {
 
 }
 
-
-// or press 's' to save as .jpg
+/* - - - K E Y  P R E S S E D - - - */
 function keyPressed() {
+
+  // press 's' to save as .jpg
   if (key === 's' || key === 'S') {
     exportJPG();
+  }
+
+  // press 'r' to reset the grid
+  if (key === 'r' || key === 'R') {
+    resetGrid();
   }
 }
 
@@ -566,14 +573,14 @@ function setupDatGui() {
   f1.add(sketchProps, 'gridSize', 2, 40).name('Box size'); // size of grid cells and ISO boxes
   f1.add(sketchProps, 'inputText').name('Type text'); // type text
   f1.add(sketchProps, 'textSize', 10, 300).name('Text size'); // text size
-  f1.add(window, 'resetGrid').name('Reset drawing'); // reset drawing canvas when clicked
+  f1.add(window, 'resetGrid').name('Reset drawing (or press R)'); // reset drawing canvas when clicked
   f1.open(); // open folder
 
   // add controlers to folder 2 (output)
   // f2.addColor(sketchProps, 'color'); // Color picker for color
   f2.add(sketchProps, 'drawingMode', sketchProps.drawingModes).name('Drawing mode'); // Dropdown menu for drawing mode
   f2.add(sketchProps, 'colorPalette', sketchProps.colorPalettes).name('Color palette'); // Dropdown menu for color palette
-  
+
   // f2.add(sketchProps, 'customBG').name('Custom BG?'); // Checkbox for custom background color
   // f2.addColor(sketchProps, 'bgColor').name('Background'); // Color picker for background color
 
@@ -589,7 +596,7 @@ function setupDatGui() {
   f2.open(); // open folder
 
   // add controlers to folder 3 (export)
-  f3.add(window, 'exportJPG').name('Export .jpg (or press s)'); // export button
+  f3.add(window, 'exportJPG').name('Export .jpg (or press S)'); // export button
   f3.open(); // open folder
 
 }
